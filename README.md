@@ -4,7 +4,7 @@
 
   [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-harshitmangal.github.io%2Fportfolio-00E5FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://harshitmangal.github.io/portfolio/)
   [![LeetCode Knight](https://img.shields.io/badge/LeetCode-Knight%20(Rating%201931)-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Harshit_mangal/)
-  [![GFG Rank 1](https://img.shields.io/badge/GeeksforGeeks-College%20Rank%201-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://auth.geeksforgeeks.org/user/harshitmangal)
+  [![GFG Rank 1](https://img.shields.io/badge/GeeksforGeeks-College%20Rank%201-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/profile/mangalhaqw0d)
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-Harshit%20Mangal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/harshit-mangal)
   [![Resume PDF](https://img.shields.io/badge/Resume-Download%20PDF-E11D48?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://harshitmangal.github.io/portfolio/Harshit_Mangal_Resume_Latest.pdf)
 
@@ -41,8 +41,8 @@
 
 | Platform / Award | Achievement | Details |
 | :--- | :--- | :--- |
-| **LeetCode** | ♞ **Knight Badge** | Rating: **1931** (Peak 1950+), **Top 3.8%** globally, **1,440+** DSA solved |
-| **GeeksforGeeks** | 🥇 **College Rank 1** | Ranked **#1** across MBM University with **1,100+** coding problems solved |
+| **LeetCode** | ♞ **Knight Badge** | Rating: **1931** (Peak 1950+), **Top 3.9%** globally, **1,460+** DSA solved |
+| **GeeksforGeeks** | 🥇 **College Rank 1** | Ranked **#1** across MBM University with **1,190+** coding problems solved |
 | **Amazon ML Challenge** | 🏅 **AIR 165** | All India Rank 165 competing against thousands of engineering teams nationwide |
 | **WeMakeDevs & AWS** | 🏆 **Hackathon Winner** | 1st Place Winner at **Environmental Hacks** for cloud-native environmental tracking |
 
@@ -78,7 +78,7 @@
 - **Frontend:** React, HTML5, CSS3, Tailwind CSS, Redux Toolkit, Streamlit
 - **Backend & APIs:** Node.js, Express.js, RESTful APIs, Socket.io, JWT Authentication
 - **Databases & Caching:** MongoDB, MySQL, SQLite, Redis
-- **DevOps & Tools:** Git, GitHub, Docker (Basics), Postman, Linux, Vercel, Render
+- **DevOps & Tools:** Git, GitHub, Postman, Linux, Vercel, Render
 - **CS Fundamentals:** Data Structures & Algorithms, Operating Systems, DBMS, OOPs, Computer Networks
 
 ---
