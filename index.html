@@ -1,374 +1,1252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harshit Mangal · Software Engineer</title>
-<meta name="description" content="Harshit Mangal, final-year IT student at MBM University, Jodhpur. Full-stack web apps and offline AI tools. Open to SDE internships from January 2027.">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Harshit Mangal · Software Engineer">
-<meta property="og:description" content="Full-stack web apps and offline AI tools. LeetCode Knight, Amazon ML Challenge AIR 165, 1st at AWS x WeMakeDevs Environmental Hacks.">
-<meta property="og:url" content="https://harshitmangal.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('hm-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<style>
-:root {
-  --gap-quarter: .25rem; --gap-half: .5rem; --gap: 1rem; --gap-double: 2rem; --small-gap: 4rem; --big-gap: 6rem;
-  --main: 44rem;
-  --radius: 8px; --inline-radius: 5px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  --t: 120ms ease-out;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshit Mangal — Systems & Full-Stack Software Engineer</title>
+    <meta name="description" content="Portfolio of Harshit Mangal: LeetCode Knight (Rating 1931, 1,440+ solved), Amazon ML Challenge AIR 165, 1st at AWS x WeMakeDevs Environmental Hacks, 7th at Hackfluence 2026. Full-stack web apps, offline AI and voice agents.">
 
-  --bg: #fbfaf8; --fg: #161514; --muted: #5f5b56; --faint: #8b8680;
-  --line: #e6e2dc; --soft: #f2efea; --card: #ffffff;
-  --accent: #c2410c; --accent-soft: rgba(194,65,12,.09);
-  --ok: #15803d;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121212; --fg: #f1efec; --muted: #a8a29c; --faint: #7c7771;
-    --line: #2a2826; --soft: #1b1a19; --card: #171615;
-    --accent: #fb8a55; --accent-soft: rgba(251,138,85,.12); --ok: #4ade80;
-  }
-}
-[data-theme="dark"] {
-  --bg: #121212; --fg: #f1efec; --muted: #a8a29c; --faint: #7c7771;
-  --line: #2a2826; --soft: #1b1a19; --card: #171615;
-  --accent: #fb8a55; --accent-soft: rgba(251,138,85,.12); --ok: #4ade80;
-}
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-* { box-sizing: border-box; }
-html { scrollbar-gutter: stable; color-scheme: light dark; scroll-behavior: smooth; }
-[data-theme="dark"] { color-scheme: dark; }
-[data-theme="light"] { color-scheme: light; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--font-sans); font-size: 16px; line-height: 1.6; letter-spacing: -0.011em;
-  text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent;
-}
-::selection { background: var(--accent); color: #fff; }
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#06080F',
+                            800: '#0C101D',
+                            700: '#141A2E',
+                            600: '#1E2640',
+                        },
+                        accent: {
+                            blue: '#38BDF8',
+                            cyan: '#06B6D4',
+                            purple: '#A855F7',
+                            emerald: '#10B981',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { opacity: '0.4', filter: 'blur(20px)' },
+                            '100%': { opacity: '0.8', filter: 'blur(35px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-.skip { position: absolute; left: -999px; top: 8px; background: var(--fg); color: var(--bg); padding: 6px 10px; border-radius: var(--inline-radius); z-index: 10; }
-.skip:focus { left: 8px; }
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-/* Header */
-header.top {
-  position: sticky; top: 0; z-index: 5;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--t);
-}
-header.top.scrolled { border-bottom-color: var(--line); }
-.bar { max-width: var(--main); margin: 0 auto; padding: 0 var(--gap); height: 56px; display: flex; align-items: center; gap: var(--gap); }
-.mark { font-weight: 650; letter-spacing: -0.02em; text-decoration: none; color: var(--fg); margin-right: auto; }
-.bar nav { display: flex; gap: 2px; }
-.bar nav a, .icon-btn {
-  font-size: .875rem; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: var(--inline-radius);
-  transition: color var(--t), background-color var(--t);
-}
-.bar nav a:hover, .icon-btn:hover { color: var(--fg); background: var(--soft); }
-.icon-btn { border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; }
-.icon-btn svg { width: 17px; height: 17px; }
-.theme-sun { display: none; }
-[data-theme="dark"] .theme-sun { display: block; } [data-theme="dark"] .theme-moon { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-sun { display: block; } :root:not([data-theme="light"]) .theme-moon { display: none; } }
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #06080F; }
+        ::-webkit-scrollbar-thumb { background: #1E2640; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
 
-main { max-width: var(--main); margin: 0 auto; padding: var(--gap-double) var(--gap) var(--small-gap); }
-section { scroll-margin-top: 72px; }
+        /* Grid Background Pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
 
-/* Hero */
-.status {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px 4px 9px; background: var(--card);
-}
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
-h1 { font-size: clamp(2.25rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -0.045em; font-weight: 700; margin: var(--gap) 0 0; text-wrap: balance; }
-.lede { font-size: 1.1875rem; line-height: 1.55; color: var(--muted); margin: var(--gap) 0 0; max-width: 38rem; text-wrap: pretty; }
-.lede strong { color: var(--fg); font-weight: 600; }
-.meta { font-family: var(--font-mono); font-size: .8125rem; color: var(--faint); margin-top: var(--gap); letter-spacing: 0; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--gap-half); margin-top: var(--gap-double); }
-.btn {
-  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px;
-  font: 500 .9375rem/1 var(--font-sans); letter-spacing: -0.01em; text-decoration: none;
-  color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  transition: background-color var(--t), border-color var(--t), transform var(--t);
-  touch-action: manipulation;
-}
-.btn:hover { border-color: var(--faint); }
-.btn:active { transform: scale(.98); }
-.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.btn.primary:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
-.btn svg { width: 16px; height: 16px; flex: none; }
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(12, 16, 29, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.15);
+        }
 
-/* Stats */
-.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: var(--small-gap) 0 0; }
-.stat { background: var(--card); padding: 14px 16px; }
-.stat b { display: block; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.stat span { display: block; font-size: .8125rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-@media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-/* Section heads */
-.sh { display: flex; align-items: baseline; gap: 12px; margin: var(--big-gap) 0 var(--gap-double); }
-.sh .n { font-family: var(--font-mono); font-size: .8125rem; color: var(--accent); letter-spacing: 0; }
-h2 { font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.25; font-weight: 650; margin: 0; }
-.sh .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #38BDF8 0%, #06B6D4 50%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-/* Projects */
-.project { padding: var(--gap-double) 0; border-top: 1px solid var(--line); }
-.project:first-of-type { border-top: 0; padding-top: 0; }
-.p-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap); flex-wrap: wrap; }
-h3 { font-size: 1.1875rem; letter-spacing: -0.022em; font-weight: 650; margin: 0; line-height: 1.35; }
-.tag { font-family: var(--font-mono); font-size: .75rem; color: var(--faint); letter-spacing: 0; white-space: nowrap; }
-.tag.hl { color: var(--accent); }
-.p-sub { color: var(--muted); margin: 6px 0 0; }
-.project ul { margin: 12px 0 0; padding-left: 1.1rem; color: var(--fg); }
-.project li { margin: 4px 0; padding-left: 2px; }
-.project li::marker { color: var(--faint); }
-.stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.stack li { font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0; color: var(--muted); background: var(--soft); border: 1px solid var(--line); border-radius: var(--inline-radius); padding: 2px 7px; margin: 0; }
-.links { display: flex; gap: var(--gap); margin-top: 14px; font-size: .9375rem; }
+        /* Badge glow */
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, #38BDF8, transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .stat-card:hover::before { opacity: 1; }
+        /* ===== v3 upgrades ===== */
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); z-index: 60;
+            background: linear-gradient(90deg, #06B6D4, #A855F7, #F43F5E); }
+        .spotlight { position: fixed; inset: 0; pointer-events: none; z-index: -15;
+            background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 20%), rgba(56,189,248,0.07), transparent 40%); }
+        .aurora { position: fixed; border-radius: 9999px; filter: blur(90px); opacity: .35; pointer-events: none; z-index: -18; will-change: transform; }
+        .aurora.a1 { width: 520px; height: 520px; background: #0891B2; top: -160px; left: -120px; animation: drift1 22s ease-in-out infinite alternate; }
+        .aurora.a2 { width: 460px; height: 460px; background: #7C3AED; top: 30%; right: -160px; animation: drift2 26s ease-in-out infinite alternate; }
+        .aurora.a3 { width: 380px; height: 380px; background: #DB2777; bottom: -140px; left: 30%; opacity: .2; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+        @keyframes drift1 { to { transform: translate(120px, 80px) scale(1.15); } }
+        @keyframes drift2 { to { transform: translate(-140px, -60px) scale(.9); } }
 
-a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--t), text-decoration-color var(--t); }
-a:hover { text-decoration-color: var(--accent); color: var(--accent); }
-.arrow::after { content: "↗"; font-size: .8em; margin-left: 3px; color: var(--faint); }
+        h1 .text-gradient-cyan, #typed { background-size: 200% auto; animation: shine 6s linear infinite; }
+        .text-gradient-cyan { background-image: linear-gradient(120deg, #38BDF8 0%, #06B6D4 25%, #A855F7 50%, #06B6D4 75%, #38BDF8 100%); }
+        @keyframes shine { to { background-position: 200% center; } }
+        .type-caret { display: inline-block; width: 3px; height: 1.1em; margin-left: 4px; vertical-align: -0.15em; background: #38BDF8; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
 
-/* Rows (experience, achievements, education) */
-.rows { list-style: none; margin: 0; padding: 0; }
-.row { display: grid; grid-template-columns: 1fr; gap: 2px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; padding-top: 0; }
-.row .when { font-family: var(--font-mono); font-size: .8125rem; color: var(--faint); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.row .what { font-weight: 600; letter-spacing: -0.015em; }
-.row .desc { color: var(--muted); font-size: .9375rem; }
-.row .desc a { color: var(--muted); }
-@media (min-width: 640px) { .row { grid-template-columns: 9.5rem 1fr; } .row .when { padding-top: 2px; } .row > div { grid-column: 2; } .row .when { grid-column: 1; grid-row: 1 / span 3; } }
+        .photo-ring { background: conic-gradient(from 0deg, #06B6D4, #A855F7, #F43F5E, #F59E0B, #06B6D4); animation: spin 8s linear infinite; filter: drop-shadow(0 0 28px rgba(56,189,248,.35)); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .glass-chip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: rgba(12,16,29,.85);
+            border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); white-space: nowrap; }
+        .float-chip { animation: floaty 5s ease-in-out infinite; }
+        @keyframes floaty { 50% { transform: translateY(-10px); } }
 
-.exp ul { margin: 8px 0 0; padding-left: 1.1rem; color: var(--fg); font-size: .9375rem; }
-.exp li { margin: 3px 0; }
+        .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 35s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-item { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #CBD5E1; padding: 8px 16px; border-radius: 9999px;
+            background: rgba(30,38,64,.5); border: 1px solid rgba(255,255,255,.07); }
+        @keyframes marquee { to { transform: translateX(calc(-50% - 7px)); } }
 
-/* Skills */
-.skills { display: grid; gap: 14px; margin: 0; }
-.skills div { display: grid; grid-template-columns: 1fr; gap: 2px 24px; }
-.skills dt { font-family: var(--font-mono); font-size: .8125rem; color: var(--faint); letter-spacing: 0; }
-.skills dd { margin: 0; }
-@media (min-width: 640px) { .skills div { grid-template-columns: 9.5rem 1fr; } .skills dt { padding-top: 2px; } }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), border-color .3s, box-shadow .3s; }
+        .reveal.in { opacity: 1; transform: none; }
+        .glass-card.reveal.in:hover { transform: translateY(-6px); }
+        .glass-card { position: relative; }
+        .glass-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(400px circle at var(--cx, 50%) var(--cy, 50%), rgba(56,189,248,.10), transparent 45%); }
+        .glass-card:hover::after { opacity: 1; }
 
-/* Contact */
-.contact p { color: var(--muted); font-size: 1.0625rem; margin: 0; max-width: 36rem; }
-.contact .actions { margin-top: var(--gap); }
-
-footer { max-width: var(--main); margin: 0 auto; padding: var(--gap-double) var(--gap) var(--small-gap); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--gap); flex-wrap: wrap; font-size: .8125rem; color: var(--faint); font-family: var(--font-mono); letter-spacing: 0; }
-footer a { color: var(--faint); }
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--inline-radius); }
-@media (max-width: 560px) { .bar nav a.opt { display: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
-@media print { header.top, .actions, footer { display: none; } .sh { margin-top: 2rem; } }
-</style>
+        @media (max-width: 640px) { .float-chip { transform: scale(.85); } .glass-chip { padding: 6px 10px; } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="bg-dark-900 text-slate-300 font-sans antialiased selection:bg-cyan-500 selection:text-black relative overflow-x-hidden min-h-screen">
 
-<header class="top" id="top">
-  <div class="bar">
-    <a class="mark" href="#main">Harshit Mangal</a>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#experience" class="opt">Experience</a>
-      <a href="#achievements" class="opt">Achievements</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="icon-btn" id="theme" type="button" aria-label="Switch light/dark theme">
-      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-  </div>
-</header>
+    <!-- Ambient Glow Orbs -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full animate-glow pointer-events-none -z-10"></div>
+    <div class="fixed top-1/3 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full animate-glow pointer-events-none -z-10" style="animation-delay: 1.5s;"></div>
+    <div class="fixed inset-0 bg-grid pointer-events-none -z-20"></div>
+    <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+    <div class="spotlight" id="spotlight"></div>
+    <div class="scroll-progress" id="progress"></div>
 
-<main id="main">
-  <section aria-label="Intro">
-    <span class="status"><span class="dot" aria-hidden="true"></span>Open to SDE internships · Jan&nbsp;2027</span>
-    <h1>Harshit Mangal</h1>
-    <p class="lede">Final-year IT student at <strong>MBM University, Jodhpur</strong>. I build full-stack web apps and AI tools that run on your own machine, and I practise DSA every day (<strong>LeetCode Knight</strong>, 1,400+&nbsp;problems).</p>
-    <p class="meta">Jodhpur, Rajasthan · open to Bengaluru, Pune, Hyderabad, Noida, Gurugram</p>
-    <div class="actions">
-      <a class="btn primary" href="Harshit_Mangal_Resume.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-        Resume</a>
-      <a class="btn" href="mailto:mangalharsh54@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email</a>
-      <a class="btn" href="https://github.com/HarshitMangal" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/harshit-mangal/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-        LinkedIn</a>
-    </div>
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    HM
+                </div>
+                <span class="font-mono text-sm tracking-wide font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">harshit.dev</span>
+            </a>
 
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><b>1st</b><span>AWS × WeMakeDevs Environmental Hacks</span></div>
-      <div class="stat" role="listitem"><b>AIR&nbsp;165</b><span>Amazon ML Challenge</span></div>
-      <div class="stat" role="listitem"><b>1931</b><span>LeetCode rating · Knight, top&nbsp;3.8%</span></div>
-      <div class="stat" role="listitem"><b>#1</b><span>GeeksforGeeks rank at MBM University</span></div>
-      <div class="stat" role="listitem"><b>7th</b><span>Hackfluence 2026, IGDTUW Delhi</span></div>
-      <div class="stat" role="listitem"><b>1,400+</b><span>DSA problems solved</span></div>
-    </div>
-  </section>
+            <nav class="hidden lg:flex items-center gap-7 font-medium text-sm text-slate-400">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#coding-profiles" class="hover:text-cyan-400 transition-colors text-white font-semibold flex items-center gap-1.5"><i class="fa-solid fa-code text-cyan-400"></i> Coding Profiles</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#certifications" class="hover:text-cyan-400 transition-colors">Certifications</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#terminal" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded bg-slate-800/60 border border-slate-700/50 text-slate-300">
+                    <i class="fa-solid fa-terminal text-cyan-400"></i> CLI
+                </a>
+            </nav>
 
-  <section id="projects" aria-labelledby="h-projects">
-    <div class="sh"><span class="n">01</span><h2 id="h-projects">Projects</h2><span class="rule"></span></div>
-
-    <article class="project">
-      <div class="p-head"><h3>AI Document Assistant</h3><span class="tag hl">Offline RAG · 2026</span></div>
-      <p class="p-sub">Ask questions about your own PDFs and Word files. Everything runs on your laptop, so no document leaves it.</p>
-      <ul>
-        <li>Reads text with PyMuPDF, and falls back to EasyOCR for scanned pages with no text layer.</li>
-        <li>Embeds chunks locally with SentenceTransformers, searches them with FAISS, and answers with a local LLM through Ollama.</li>
-      </ul>
-      <ul class="stack"><li>Python</li><li>Ollama</li><li>FAISS</li><li>SentenceTransformers</li><li>EasyOCR</li><li>PyMuPDF</li><li>Streamlit</li></ul>
-      <div class="links"><a class="arrow" href="https://github.com/HarshitMangal/AI-Document-Chatbot" target="_blank" rel="noopener">Code</a></div>
-    </article>
-
-    <article class="project">
-      <div class="p-head"><h3>ShopSphere</h3><span class="tag">Full-stack e-commerce · 2026</span></div>
-      <p class="p-sub">A shopping site with search, filters, cart, checkout, live support chat and an AI shopping assistant.</p>
-      <ul>
-        <li>REST APIs for the catalogue and orders; Razorpay checkout; JWT sessions and Google sign-in.</li>
-        <li>Gemini-powered shopping assistant, real-time support chat over Socket.IO, group buying and Redis caching.</li>
-      </ul>
-      <ul class="stack"><li>React</li><li>Redux Toolkit</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Socket.IO</li><li>Redis</li><li>Razorpay</li></ul>
-      <div class="links"><a class="arrow" href="https://flipcart-clone-mu.vercel.app" target="_blank" rel="noopener">Live</a><a class="arrow" href="https://github.com/HarshitMangal/Flipcart-Clone" target="_blank" rel="noopener">Code</a></div>
-    </article>
-
-    <article class="project">
-      <div class="p-head"><h3>Kaarigar</h3><span class="tag">Kipps.AI Agentic AI Hackathon S2 · 2026</span></div>
-      <p class="p-sub">A voice-first admissions agent for a coding school that teaches in Hinglish. It answers calls at any hour and follows up on its own.</p>
-      <ul>
-        <li>Qualifies each lead on goal, level, timeline and budget, then scores it 0–100 into hot, warm or cold.</li>
-        <li>Books the next step, calls back on a timer, hands hard cases to a human and remembers every past touch per phone number.</li>
-      </ul>
-      <ul class="stack"><li>Kipps Voice Agent</li><li>Node.js</li><li>JavaScript</li><li>Webhooks</li></ul>
-      <div class="links"><a class="arrow" href="https://kaarigar-production.up.railway.app" target="_blank" rel="noopener">Live</a><a class="arrow" href="https://github.com/HarshitMangal/kaarigar" target="_blank" rel="noopener">Code</a><a class="arrow" href="https://youtu.be/6jeG1F-tJy0" target="_blank" rel="noopener">Demo video</a></div>
-    </article>
-
-    <article class="project">
-      <div class="p-head"><h3>Shabdkosh</h3><span class="tag">Minor project · 2026</span></div>
-      <p class="p-sub">A library of language datasets that fills itself, for linguistics research.</p>
-      <ul>
-        <li>A scheduled crawler searches Hugging Face, Zenodo, GitHub and the web for corpora, word lists and speech data.</li>
-        <li>A background worker samples each find and measures word counts, vocabulary and scripts. So far: 255 datasets across 159 languages.</li>
-      </ul>
-      <ul class="stack"><li>Node.js</li><li>BullMQ</li><li>Redis</li><li>SQLite</li><li>React</li><li>Vite</li></ul>
-      <div class="links"><a class="arrow" href="https://shabdkosh.pages.dev" target="_blank" rel="noopener">Live</a><a class="arrow" href="https://github.com/HarshitMangal/linguavault" target="_blank" rel="noopener">Code</a></div>
-    </article>
-
-    <article class="project">
-      <div class="p-head"><h3>SmartRoute</h3><span class="tag">Route optimisation · 2026</span></div>
-      <p class="p-sub">Plans delivery routes for several vehicles and shows the fleet moving live on a map of Jodhpur.</p>
-      <ul>
-        <li>A C++ engine solves the graph routing and talks to the Node.js API over OS pipes.</li>
-        <li>Redis caches repeat routes; Socket.IO streams vehicle positions to a React + Leaflet map.</li>
-      </ul>
-      <ul class="stack"><li>C++</li><li>Node.js</li><li>Redis</li><li>Socket.IO</li><li>React</li><li>Leaflet</li><li>MongoDB</li></ul>
-      <div class="links"><a class="arrow" href="https://harshitmangal.github.io/smartroute/" target="_blank" rel="noopener">Live</a><a class="arrow" href="https://github.com/HarshitMangal/smartroute" target="_blank" rel="noopener">Code</a></div>
-    </article>
-
-    <article class="project">
-      <div class="p-head"><h3>Wanderlust</h3><span class="tag">Rental booking · 2025</span></div>
-      <p class="p-sub">An Airbnb-style site to list, find and review places to stay.</p>
-      <ul>
-        <li>MVC structure on Express and MongoDB, with Joi validation and Passport.js login.</li>
-        <li>Mapbox maps and geocoding for every listing; Cloudinary for image storage.</li>
-      </ul>
-      <ul class="stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mapbox</li><li>Cloudinary</li><li>Passport.js</li></ul>
-      <div class="links"><a class="arrow" href="https://major-project-wht3.onrender.com" target="_blank" rel="noopener">Live</a><a class="arrow" href="https://github.com/HarshitMangal/major_project" target="_blank" rel="noopener">Code</a></div>
-    </article>
-  </section>
-
-  <section id="experience" aria-labelledby="h-exp">
-    <div class="sh"><span class="n">02</span><h2 id="h-exp">Experience</h2><span class="rule"></span></div>
-    <ol class="rows">
-      <li class="row exp">
-        <span class="when">Jun–Jul 2025</span>
-        <div class="what">Frontend Web Development Intern · CodTech IT Solutions</div>
-        <div class="desc">Remote</div>
-        <div>
-          <ul>
-            <li>Built 3 web apps: a <a href="https://github.com/HarshitMangal/real-time-chat-app" target="_blank" rel="noopener">real-time chat app</a>, a <a href="https://github.com/HarshitMangal/quiz-app" target="_blank" rel="noopener">quiz app</a> and an <a href="https://github.com/HarshitMangal/E-learning-paltform" target="_blank" rel="noopener">e-learning UI</a>.</li>
-            <li>Responsive, mobile-first pages in HTML, CSS and JavaScript, wired to REST APIs; worked in Git.</li>
-          </ul>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="Harshit_Mangal_Resume_Latest.pdf?v=20261029" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-mono font-medium transition-all hover:scale-105">
+                    <i class="fa-solid fa-file-pdf text-rose-400"></i> Resume PDF
+                </a>
+                <a href="https://github.com/HarshitMangal" target="_blank" title="GitHub" class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/60 flex items-center justify-center text-slate-300 hover:text-white transition-all">
+                    <i class="fa-brands fa-github text-base"></i>
+                </a>
+                <a href="https://linkedin.com/in/harshit-mangal" target="_blank" title="LinkedIn" class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/60 flex items-center justify-center text-slate-300 hover:text-white transition-all">
+                    <i class="fa-brands fa-linkedin text-base"></i>
+                </a>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-dark-900 font-semibold text-xs tracking-wide uppercase transition-all shadow-lg shadow-cyan-500/20 hover:scale-105">
+                    Let's Talk
+                </a>
+            </div>
         </div>
-      </li>
-    </ol>
-  </section>
+    </header>
 
-  <section id="achievements" aria-labelledby="h-ach">
-    <div class="sh"><span class="n">03</span><h2 id="h-ach">Achievements &amp; certificates</h2><span class="rule"></span></div>
-    <ol class="rows">
-      <li class="row"><span class="when">Oct 2026</span><div class="what">1st place, Environmental Hacks</div><div class="desc">National hackathon by WeMakeDevs &amp; AWS · <a class="arrow" href="https://www.wemakedevs.org/certificates/VA2N7YMWDX" target="_blank" rel="noopener">certificate</a></div></li>
-      <li class="row"><span class="when">2026</span><div class="what">7th place, Hackfluence 2026</div><div class="desc">Hackathon hosted by IGDTUW, Delhi</div></li>
-      <li class="row"><span class="when">2026</span><div class="what">All India Rank 165, Amazon ML Challenge</div><div class="desc">Against teams from across India</div></li>
-      <li class="row"><span class="when">Ongoing</span><div class="what">LeetCode Knight · rating 1931</div><div class="desc">Top 3.8% globally, 1,400+ problems · <a class="arrow" href="https://leetcode.com/u/Harshit_mangal/" target="_blank" rel="noopener">profile</a></div></li>
-      <li class="row"><span class="when">Ongoing</span><div class="what">GeeksforGeeks college rank #1</div><div class="desc">MBM University, 1,100+ problems · <a class="arrow" href="https://auth.geeksforgeeks.org/user/harshitmangal" target="_blank" rel="noopener">profile</a></div></li>
-      <li class="row"><span class="when">2025</span><div class="what">160 Days of Problem Solving</div><div class="desc">GeeksforGeeks · <a class="arrow" href="https://media.geeksforgeeks.org/courses/certificates/22a599fc4a5676f802aa4a2ee4cc3c7f.pdf" target="_blank" rel="noopener">certificate</a></div></li>
-      <li class="row"><span class="when">2026</span><div class="what">Problem Solving (Intermediate) &amp; (Basic)</div><div class="desc">HackerRank · <a class="arrow" href="https://www.hackerrank.com/certificates/227251652361" target="_blank" rel="noopener">intermediate</a> · <a class="arrow" href="https://www.hackerrank.com/certificates/9fe36f33fe64" target="_blank" rel="noopener">basic</a></div></li>
-    </ol>
-  </section>
+    <main class="pt-28 pb-20 max-w-6xl mx-auto px-6 space-y-28">
 
-  <section id="skills" aria-labelledby="h-skills">
-    <div class="sh"><span class="n">04</span><h2 id="h-skills">Skills</h2><span class="rule"></span></div>
-    <dl class="skills">
-      <div><dt>Languages</dt><dd>C++, Python, JavaScript, Java, C, SQL</dd></div>
-      <div><dt>Web</dt><dd>React, Redux, Node.js, Express, REST APIs, Socket.IO, HTML, CSS, Tailwind</dd></div>
-      <div><dt>AI</dt><dd>RAG, Ollama, Gemini API, FAISS, SentenceTransformers, EasyOCR, PyMuPDF, Streamlit</dd></div>
-      <div><dt>Data &amp; tools</dt><dd>MongoDB, MySQL, SQLite, Redis, Git, GitHub, Postman, Linux</dd></div>
-      <div><dt>CS core</dt><dd>Data structures &amp; algorithms, OOP, DBMS, operating systems, computer networks</dd></div>
-    </dl>
-  </section>
+        <!-- Hero Section -->
+        <section id="about" class="relative pt-6">
+            <canvas id="graph-canvas" class="absolute inset-0 w-full h-full -z-10 opacity-60 pointer-events-none" aria-hidden="true"></canvas>
+            <!-- Availability Pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Open to SDE Internships from Jan 2027 (6 months) &amp; 2027 Full-Time Roles</span>
+            </div>
 
-  <section id="education" aria-labelledby="h-edu">
-    <div class="sh"><span class="n">05</span><h2 id="h-edu">Education</h2><span class="rule"></span></div>
-    <ol class="rows">
-      <li class="row"><span class="when">2023–2027</span><div class="what">MBM University, Jodhpur</div><div class="desc">Bachelor's in Information Technology · CGPA 7.2</div></li>
-    </ol>
-  </section>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Hi, I'm <span class="text-gradient-cyan">Harshit Mangal</span>.
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-slate-300 font-medium">
+                        I build <span id="typed" class="text-gradient-cyan font-bold"></span><span class="type-caret" aria-hidden="true"></span>
+                    </p>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-2xl">
+                        Information Technology undergrad at <strong class="text-slate-200">MBM University</strong>. 
+                        Top <strong class="text-cyan-400">3.8% globally on LeetCode (Knight Badge, 1,440+ Solved)</strong> with a focus on graph algorithms, 
+                        OS concurrency, multi-threaded C++ engines, in-memory caching with Redis, and Offline GenAI / RAG architectures.
+                    </p>
 
-  <section id="contact" class="contact" aria-labelledby="h-contact">
-    <div class="sh"><span class="n">06</span><h2 id="h-contact">Contact</h2><span class="rule"></span></div>
-    <p>I'm looking for a 6-month software engineering internship from January 2027, and 2027 new-grad roles. Email is the fastest way to reach me.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:mangalharsh54@gmail.com">mangalharsh54@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/harshit-mangal/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://leetcode.com/u/Harshit_mangal/" target="_blank" rel="noopener">LeetCode</a>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="Harshit_Mangal_Resume_Latest.pdf?v=20261029" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all">
+                            <i class="fa-solid fa-file-pdf text-sm"></i>
+                            <span>Open Resume (PDF)</span>
+                        </a>
+                        <a href="Harshit_Mangal_Resume_Latest.pdf?v=20261029" download="Harshit_Mangal_Resume.pdf" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-200 font-medium text-sm transition-all hover:scale-105">
+                            <i class="fa-solid fa-download text-cyan-400"></i>
+                            <span>Download PDF</span>
+                        </a>
+                        <a href="#coding-profiles" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 font-mono text-xs transition-all hover:scale-105">
+                            <i class="fa-solid fa-code"></i> Coding Profiles
+                        </a>
+                        <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-200 font-medium text-sm transition-all hover:scale-105">
+                            <i class="fa-regular fa-copy text-cyan-400"></i>
+                            <span id="copy-email-text">Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Profile Photo with animated ring + floating badges -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end reveal">
+                    <div class="photo-wrap relative w-64 h-64 sm:w-72 sm:h-72">
+                        <div class="photo-ring absolute inset-0 rounded-full"></div>
+                        <div class="absolute inset-[6px] rounded-full overflow-hidden bg-dark-800 border-4 border-dark-900">
+                            <img src="assets/images/harshit_profile.jpg" alt="Harshit Mangal" width="640" height="640" class="w-full h-full object-cover" loading="eager">
+                        </div>
+                        <div class="float-chip absolute -left-6 top-6 glass-chip">
+                            <i class="fa-solid fa-chess-knight text-amber-400"></i>
+                            <div><div class="text-white font-bold text-xs">LeetCode Knight</div><div class="text-[10px] text-slate-400 font-mono">Rating 1931</div></div>
+                        </div>
+                        <div class="float-chip absolute -right-8 top-1/2 glass-chip" style="animation-delay:1.2s">
+                            <i class="fa-solid fa-trophy text-cyan-300"></i>
+                            <div><div class="text-white font-bold text-xs">1st · AWS Hack</div><div class="text-[10px] text-slate-400 font-mono">WeMakeDevs</div></div>
+                        </div>
+                        <div class="float-chip absolute -left-2 -bottom-3 glass-chip" style="animation-delay:2.4s">
+                            <i class="fa-solid fa-brain text-purple-400"></i>
+                            <div><div class="text-white font-bold text-xs">AIR 165</div><div class="text-[10px] text-slate-400 font-mono">Amazon ML</div></div>
+                        </div>
+                        <span class="absolute right-6 bottom-6 w-5 h-5 rounded-full bg-emerald-500 border-4 border-dark-900 shadow-lg shadow-emerald-500/50" title="Open to work"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech marquee -->
+        <div class="marquee -mt-16" aria-label="Tech stack">
+            <div class="marquee-track"><span class="marquee-item">C++</span><span class="marquee-item">Python</span><span class="marquee-item">JavaScript</span><span class="marquee-item">React</span><span class="marquee-item">Node.js</span><span class="marquee-item">Express</span><span class="marquee-item">MongoDB</span><span class="marquee-item">Redis</span><span class="marquee-item">Socket.IO</span><span class="marquee-item">Ollama</span><span class="marquee-item">FAISS</span><span class="marquee-item">Gemini API</span><span class="marquee-item">SQL</span><span class="marquee-item">Tailwind CSS</span><span class="marquee-item">Git</span><span class="marquee-item">Linux</span><span class="marquee-item">Streamlit</span><span class="marquee-item">Java</span><span class="marquee-item">C++</span><span class="marquee-item">Python</span><span class="marquee-item">JavaScript</span><span class="marquee-item">React</span><span class="marquee-item">Node.js</span><span class="marquee-item">Express</span><span class="marquee-item">MongoDB</span><span class="marquee-item">Redis</span><span class="marquee-item">Socket.IO</span><span class="marquee-item">Ollama</span><span class="marquee-item">FAISS</span><span class="marquee-item">Gemini API</span><span class="marquee-item">SQL</span><span class="marquee-item">Tailwind CSS</span><span class="marquee-item">Git</span><span class="marquee-item">Linux</span><span class="marquee-item">Streamlit</span><span class="marquee-item">Java</span></div>
+        </div>
+
+        <!-- Achievements Grid -->
+        <section id="achievements" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Competitive Milestones & Honors</h2>
+                    <p class="text-slate-400 text-sm mt-1">Proven execution in high-stakes algorithmic challenges and nationwide hackathons.</p>
+                </div>
+                <div class="font-mono text-xs text-cyan-400 flex items-center gap-1">
+                    <i class="fa-solid fa-chart-line"></i> Top 3.8% Globally on LeetCode
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Stat 1 -->
+                <div class="reveal glass-card stat-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">LeetCode</span>
+                        <i class="fa-solid fa-chess-knight text-xl text-amber-400"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white font-mono"><span class="count" data-to="1440">1,440</span>+</div>
+                        <div class="text-sm font-semibold text-slate-300">Knight Badge (Top 3.8%)</div>
+                        <p class="text-xs text-slate-400 leading-normal mt-1">1,444 problems solved (801 Medium, 110 Hard) with Knight Badge.</p>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="reveal glass-card stat-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold bg-emerald-400/10 px-2.5 py-1 rounded-md border border-emerald-400/20">GeeksforGeeks</span>
+                        <i class="fa-solid fa-ranking-star text-xl text-emerald-400"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white font-mono">#1 Rank</div>
+                        <div class="text-sm font-semibold text-slate-300">College Leaderboard</div>
+                        <p class="text-xs text-slate-400 leading-normal mt-1">Ranked #1 at MBM University in problem-solving points.</p>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="reveal glass-card stat-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold bg-purple-400/10 px-2.5 py-1 rounded-md border border-purple-400/20">Amazon ML</span>
+                        <i class="fa-solid fa-brain text-xl text-purple-400"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white font-mono">AIR <span class="count" data-to="165">165</span></div>
+                        <div class="text-sm font-semibold text-slate-300">Amazon ML Challenge</div>
+                        <p class="text-xs text-slate-400 leading-normal mt-1">All-India Rank 165 among thousands of competitive teams.</p>
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="reveal glass-card stat-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold bg-cyan-400/10 px-2.5 py-1 rounded-md border border-cyan-400/20">AWS Cloud</span>
+                        <i class="fa-solid fa-trophy text-xl text-cyan-400"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white font-mono">Winner</div>
+                        <div class="text-sm font-semibold text-slate-300">AWS x WeMakeDevs Hackathon</div>
+                        <p class="text-xs text-slate-400 leading-normal mt-1">1st place at Environmental Hacks, a national hackathon by WeMakeDevs &amp; AWS.</p>
+                    </div>
+                </div>
+
+                <!-- Stat 5 -->
+                <div class="reveal glass-card stat-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold bg-rose-400/10 px-2.5 py-1 rounded-md border border-rose-400/20">Hackfluence</span>
+                        <i class="fa-solid fa-medal text-xl text-rose-400"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-3xl font-extrabold text-white font-mono"><span class="count" data-to="7">7</span>th</div>
+                        <div class="text-sm font-semibold text-slate-300">Hackfluence 2026</div>
+                        <p class="text-xs text-slate-400 leading-normal mt-1">7th place at the hackathon hosted by IGDTUW, Delhi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coding Profiles Section (From Resume) -->
+        <section id="coding-profiles" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span>Competitive Coding Profiles</span>
+                        <span class="text-xs font-mono font-normal px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-amber-400">Live Verification</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Official coding profiles and competitive programming platforms where I solve algorithmic challenges.</p>
+                </div>
+                <div class="text-xs font-mono text-cyan-400 flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                    <i class="fa-solid fa-code-branch"></i> 2,500+ Total Problems Solved Across Platforms
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. LeetCode -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-amber-400 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded border border-amber-400/20">LeetCode</span>
+                            <i class="fa-solid fa-chess-knight text-2xl text-amber-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Knight Badge</h3>
+                        <p class="text-xs text-slate-300 font-mono">
+                            • Rating: <strong class="text-amber-400">1905 - 1931</strong><br>
+                            • Solved: <strong class="text-cyan-400">1,440+ Problems</strong><br>
+                            • Rank: <strong class="text-emerald-400">Top 3.8% Globally</strong>
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-800/80 mt-5">
+                        <a href="https://leetcode.com/u/Harshit_mangal/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-xs uppercase tracking-wider transition-all border border-amber-500/30 shadow-md">
+                            <span>Open LeetCode</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. GeeksforGeeks -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-emerald-400 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded border border-emerald-400/20">GeeksforGeeks</span>
+                            <i class="fa-solid fa-ranking-star text-2xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">College Rank #1</h3>
+                        <p class="text-xs text-slate-300 font-mono">
+                            • Rank: <strong class="text-emerald-400">#1 @ MBM University</strong><br>
+                            • Solved: <strong class="text-cyan-400">1,100+ Problems</strong><br>
+                            • 160 Days of Problem Solving
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-800/80 mt-5">
+                        <a href="https://auth.geeksforgeeks.org/user/harshitmangal" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs uppercase tracking-wider transition-all border border-emerald-500/30 shadow-md">
+                            <span>Open GFG Profile</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. InterviewBit -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-blue-400 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-blue-400 bg-blue-400/10 px-2.5 py-1 rounded border border-blue-400/20">InterviewBit</span>
+                            <i class="fa-solid fa-code text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Algorithm Specialist</h3>
+                        <p class="text-xs text-slate-300 font-mono">
+                            • Track: <strong class="text-blue-400">Advanced DSA & System Prep</strong><br>
+                            • Focus: <strong class="text-cyan-400">DP, Trees & Graphs</strong><br>
+                            • Consistent competitive practice
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-800/80 mt-5">
+                        <a href="https://www.interviewbit.com/profile/harshit-mangal/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 font-bold text-xs uppercase tracking-wider transition-all border border-blue-500/30 shadow-md">
+                            <span>Open InterviewBit</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. HackerRank -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-emerald-500 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">HackerRank</span>
+                            <i class="fa-brands fa-hackerrank text-2xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Problem Solving Certified</h3>
+                        <p class="text-xs text-slate-300 font-mono">
+                            • Certified: <strong class="text-emerald-400">Intermediate & Basic</strong><br>
+                            • ID: <strong class="text-cyan-400">mangalharsh54</strong><br>
+                            • Core DS & Algorithms
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-800/80 mt-5">
+                        <a href="https://www.hackerrank.com/profile/mangalharsh54" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs uppercase tracking-wider transition-all border border-emerald-500/30 shadow-md">
+                            <span>Open HackerRank</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Engineering Projects</h2>
+                    <p class="text-slate-400 text-sm mt-1">Production architectures integrating Graph DSA, OS Concurrency, WebSockets & Local LLMs.</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">Production-Ready</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8">
+                <!-- Project 1: SmartRoute (FLAGSHIP) -->
+                <div class="reveal glass-card rounded-2xl p-8 border border-cyan-500/20 relative overflow-hidden group">
+                    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-all"></div>
+                    
+                    <div class="flex flex-col lg:flex-row gap-8 justify-between">
+                        <div class="space-y-4 max-w-3xl">
+                            <div class="flex items-center gap-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">FLAGSHIP SYSTEM</span>
+                                <span class="text-xs text-slate-500 font-mono">High-Performance Logistics</span>
+                            </div>
+
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                SmartRoute — Intelligent Multi-Vehicle Route Optimization & Real-Time Telematics
+                            </h3>
+
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                High-performance logistics platform architected with a decoupled <strong>multi-threaded C++14 engine</strong> communicating via OS anonymous pipes for graph traversal. Integrated with <strong>Redis in-memory caching</strong> for repeat routes<strong>WebSockets (10 Hz)</strong> for real-time fleet GPS tracking.
+                            </p>
+
+                            <!-- Key Technical Highlights -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
+                                <div class="bg-dark-900/80 p-3 rounded-lg border border-slate-800">
+                                    <span class="text-slate-400 block mb-1">⚡ Caching:</span>
+                                    <span class="text-emerald-400 font-bold">Redis LRU Cache</span>
+                                </div>
+                                <div class="bg-dark-900/80 p-3 rounded-lg border border-slate-800">
+                                    <span class="text-slate-400 block mb-1">🔄 OS Concurrency:</span>
+                                    <span class="text-cyan-400 font-bold">C++ Engine + IPC Pipes</span>
+                                </div>
+                                <div class="bg-dark-900/80 p-3 rounded-lg border border-slate-800">
+                                    <span class="text-slate-400 block mb-1">📡 Telemetry Stream:</span>
+                                    <span class="text-purple-400 font-bold">Live WebSockets</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">C++14</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">Redis</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">React 18</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">Node.js</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">Socket.io</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">MongoDB</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">Leaflet Maps</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex lg:flex-col justify-start lg:justify-center gap-3 min-w-[160px]">
+                            <a href="https://harshitmangal.github.io/smartroute/" target="_blank" class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-dark-900 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-cyan-500/20">
+                                <span>Live Demo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <a href="https://github.com/HarshitMangal/smartroute" target="_blank" class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition-all">
+                                <i class="fa-brands fa-github text-sm"></i>
+                                <span>Source Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 2: Offline Document RAG -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">GenAI & Vector Search</span>
+                                <i class="fa-solid fa-file-shield text-purple-400 text-lg"></i>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white">AI Document Assistant (100% Offline RAG)</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                Privacy-first document intelligence system running entirely offline without external API dependencies. Integrates local LLMs via <strong>Ollama (LLaMA 3.2)</strong>, <strong>FAISS</strong> for semantic vector embedding search, and <strong>PyMuPDF + EasyOCR</strong> for parsing mixed multi-format documents.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Python</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">LLaMA 3.2</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">FAISS</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Streamlit</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">SentenceTransformers</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <span class="text-xs font-mono text-emerald-400">● 100% Zero-Leak Privacy</span>
+                            <a href="https://github.com/HarshitMangal/AI-Document-Chatbot" target="_blank" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">
+                                View Repo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: ShopSphere -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">Full-Stack E-Commerce</span>
+                                <i class="fa-solid fa-cart-shopping text-blue-400 text-lg"></i>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white">ShopSphere — AI-Driven B2C Commerce</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                Full-stack e-commerce web platform featuring real-time customer support chat with <strong>Socket.io</strong>, an AI shopping assistant powered by <strong>Google Gemini</strong> and <strong>LangChain</strong>, <strong>Redis</strong> session caching, and multi-currency checkout via <strong>Razorpay & PayPal</strong>.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">React</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Node.js</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Gemini AI</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Redis</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">MongoDB</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <a href="https://flipcart-clone-mu.vercel.app" target="_blank" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-semibold">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/HarshitMangal/Flipcart-Clone" target="_blank" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">
+                                GitHub Repo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Wanderlust -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Geospatial Web SaaS</span>
+                                <i class="fa-solid fa-map-location-dot text-emerald-400 text-lg"></i>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white">Wanderlust — Rental Booking SaaS</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                Full-stack rental property marketplace featuring interactive geospatial mapping with <strong>Mapbox GL JS</strong>, real-time messaging between guests and property hosts via <strong>Socket.io</strong>, and automated image transformation pipelines with <strong>Cloudinary</strong>.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">React</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Node.js</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Express</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Mapbox GL</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Socket.io</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Cloudinary</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">MongoDB</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <a href="https://major-project-wht3.onrender.com" target="_blank" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-semibold">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/HarshitMangal/major_project" target="_blank" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">
+                                GitHub Repo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project: Kaarigar — Voice-First AI Sales Agent -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-rose-500/10 text-rose-400 border border-rose-500/20">Voice AI Agent · Hackathon</span>
+                                <i class="fa-solid fa-phone-volume text-rose-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Kaarigar — Voice-First AI Sales Agent</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Built for the <strong>Kipps.AI Agentic AI Hackathon (S2)</strong>. "Neha" answers admission calls for a Hinglish coding school at any hour, qualifies each lead, scores it <strong>0–100 (hot / warm / cold)</strong>, books the next step, calls back on a timer and hands hard cases to a human.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2"><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Kipps Voice Agent</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Node.js</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">JavaScript</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Webhooks</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Lead Scoring</span></div>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <a href="https://kaarigar-production.up.railway.app" target="_blank" rel="noopener" class="text-xs font-mono text-rose-400 hover:text-rose-300 flex items-center gap-1 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="https://github.com/HarshitMangal/kaarigar" target="_blank" rel="noopener" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">GitHub Repo <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project: Shabdkosh — Self-Filling Dataset Library -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">Minor Project · Data Crawler</span>
+                                <i class="fa-solid fa-language text-amber-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Shabdkosh — Self-Filling Dataset Library</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">A library of language datasets that fills itself. A scheduled crawler searches <strong>Hugging Face, Zenodo, GitHub</strong> and the web; a <strong>BullMQ + Redis</strong> worker samples each find and measures word counts, vocabulary and scripts. <strong>255 datasets across 159 languages</strong> so far.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2"><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Node.js</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">BullMQ</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Redis</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">SQLite</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">React</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Vite</span></div>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <a href="https://shabdkosh.pages.dev" target="_blank" rel="noopener" class="text-xs font-mono text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="https://github.com/HarshitMangal/linguavault" target="_blank" rel="noopener" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">GitHub Repo <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                    <!-- Project: AI Mock Interviewer -->
+                    <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20">GenAI · Full-Stack</span>
+                                <i class="fa-solid fa-user-tie text-sky-400 text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">AI Mock Interviewer</h3>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Upload a resume and get a mock interview built from it. Parses the PDF, generates questions with the <strong>Gemini API</strong>, and returns a scorecard with per-answer feedback, strengths and what to study next. JWT auth with bcrypt.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2"><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">React</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Vite</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Material UI</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Node.js</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">MongoDB</span><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-800/60 text-slate-300 border border-slate-700/50">Gemini API</span></div>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 mt-6 flex justify-between items-center">
+                            <span class="text-xs font-mono text-sky-400">● Resume-aware AI</span>
+                            <a href="https://github.com/HarshitMangal/Ai_interview" target="_blank" rel="noopener" class="text-xs font-medium text-slate-300 hover:text-cyan-400 flex items-center gap-1">GitHub Repo <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Credentials Section -->
+        <section id="certifications" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Certifications & Credentials</h2>
+                    <p class="text-slate-400 text-sm mt-1">Verified problem-solving qualifications and competitive certifications.</p>
+                </div>
+                <span class="text-xs font-mono text-cyan-400 flex items-center gap-1.5 bg-cyan-400/10 px-3 py-1 rounded-full border border-cyan-400/20 w-fit">
+                    <i class="fa-solid fa-certificate"></i> Verified Badges
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1: GFG 160 Days -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-emerald-500">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">GeeksforGeeks</span>
+                            <i class="fa-solid fa-medal text-emerald-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">160 Days of Problem Solving</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Completed 160 consecutive days of advanced algorithmic problem solving covering Graphs, Dynamic Programming, Trees, and System Heuristics (1,100+ Solved, Rank 1).
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Certificate ID: 22a599</span>
+                        <a href="https://media.geeksforgeeks.org/courses/certificates/22a599fc4a5676f802aa4a2ee4cc3c7f.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 font-semibold transition-colors">
+                            <i class="fa-solid fa-file-pdf"></i> View Certificate
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 2: HackerRank Intermediate -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-emerald-400">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">HackerRank</span>
+                            <i class="fa-brands fa-hackerrank text-emerald-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Problem Solving (Intermediate)</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Certified in advanced algorithmic problem solving, graph theory, tree traversals, and dynamic programming optimization under strict time limits.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Cert: 227251652361</span>
+                        <a href="https://www.hackerrank.com/certificates/227251652361" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 font-semibold transition-colors">
+                            <i class="fa-solid fa-certificate"></i> Verify Certificate
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 3: HackerRank Basic -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-cyan-500">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-cyan-400 font-bold bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">HackerRank</span>
+                            <i class="fa-brands fa-hackerrank text-cyan-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Problem Solving (Basic)</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Demonstrated mastery of foundational data structures, string manipulation, sorting algorithms, and mathematical logic.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Cert: 9fe36f33fe64</span>
+                        <a href="https://www.hackerrank.com/certificates/9fe36f33fe64" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 font-semibold transition-colors">
+                            <i class="fa-solid fa-certificate"></i> Verify Certificate
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 4: WeMakeDevs / AWS Environmental Hacks Winner -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-amber-500">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-amber-400 font-bold bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">WeMakeDevs & AWS</span>
+                            <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Winner — Environmental Hacks</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            For winning a track or prize in the Environmental Hacks (Issued 23 October 2026). Official Certificate of Achievement verified by WeMakeDevs.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">ID: VA2N7YMWDX</span>
+                        <a href="https://www.wemakedevs.org/certificates/VA2N7YMWDX" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/20 text-amber-400 hover:bg-amber-500/30 font-semibold transition-colors">
+                            <i class="fa-solid fa-award"></i> View Certificate
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cert 5: Amazon ML Challenge -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-purple-500">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-purple-400 font-bold bg-purple-500/10 px-2.5 py-1 rounded border border-purple-500/20">Amazon India</span>
+                            <i class="fa-solid fa-award text-purple-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">All India Rank 165 — Amazon ML</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Nationwide competitive recognition competing against thousands of engineering teams in end-to-end predictive machine learning model pipelines.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Amazon ML Challenge</span>
+                        <span class="text-purple-400 font-semibold">AIR 165 🎖️</span>
+                    </div>
+                </div>
+
+                <!-- Cert 6: LeetCode Knight -->
+                <div class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-amber-400">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-amber-400 font-bold bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">LeetCode</span>
+                            <i class="fa-solid fa-chess-knight text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Knight Title & Rating 1931</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Official LeetCode Knight Honor with 1,444 problems solved (801 Medium, 110 Hard) and 37 competitive contests attended.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 mt-4 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-500">Global Top 3.8%</span>
+                        <a href="https://leetcode.com/u/Harshit_mangal/" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+                            Profile <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Matrix -->
+        <section id="skills" class="space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Stack & Engineering Arsenal</h2>
+                <p class="text-slate-400 text-sm mt-1">Tools and core fundamentals I leverage to design robust systems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Category 1 -->
+                <div class="reveal glass-card rounded-2xl p-6 border-t-2 border-t-cyan-500">
+                    <div class="flex items-center gap-2 mb-4 text-cyan-400 font-mono text-xs uppercase tracking-wider font-bold">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Systems & Core Foundations</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300 font-mono">
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">C++ (Modern C++14/17)</span> <span class="text-xs text-slate-500">Advanced</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Data Structures & Algo</span> <span class="text-xs text-amber-400">Knight (1931)</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">OS Concurrency & IPC</span> <span class="text-xs text-slate-500">Pipes / Threading</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Redis In-Memory Caching</span> <span class="text-xs text-emerald-400">&lt;1ms Caching</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Python & Java</span> <span class="text-xs text-slate-500">Proficient</span></li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="reveal glass-card rounded-2xl p-6 border-t-2 border-t-blue-500">
+                    <div class="flex items-center gap-2 mb-4 text-blue-400 font-mono text-xs uppercase tracking-wider font-bold">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Full-Stack Web Engineering</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300 font-mono">
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">React 18 & Redux</span> <span class="text-xs text-slate-500">Modern Hooks</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Node.js & Express</span> <span class="text-xs text-slate-500">REST APIs / MVC</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">WebSockets & Socket.io</span> <span class="text-xs text-purple-400">Real-time HUD</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">MongoDB & SQLite</span> <span class="text-xs text-slate-500">NoSQL / SQL</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Tailwind CSS & UI</span> <span class="text-xs text-slate-500">Responsive</span></li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="reveal glass-card rounded-2xl p-6 border-t-2 border-t-purple-500">
+                    <div class="flex items-center gap-2 mb-4 text-purple-400 font-mono text-xs uppercase tracking-wider font-bold">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI, Tools & Cloud</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300 font-mono">
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">FAISS Vector Search</span> <span class="text-xs text-slate-500">Semantic Index</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Local LLMs (Ollama)</span> <span class="text-xs text-slate-500">LLaMA 3.2</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">LangChain & Gemini API</span> <span class="text-xs text-slate-500">RAG Pipelines</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Git, GitHub & Postman</span> <span class="text-xs text-slate-500">Version Control</span></li>
+                        <li class="flex items-center justify-between"><span class="text-white font-medium">Linux & Redis</span> <span class="text-xs text-slate-500">CLI & Caching</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Developer Terminal (Easter Egg for Recruiters) -->
+        <section id="terminal" class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-terminal text-cyan-400 text-sm"></i>
+                    <h3 class="font-mono text-sm font-bold text-white uppercase tracking-wider">Interactive CLI Terminal</h3>
+                </div>
+                <span class="text-xs font-mono text-slate-500">Type 'help' for commands</span>
+            </div>
+
+            <div class="bg-dark-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm">
+                <!-- Terminal Titlebar -->
+                <div class="bg-dark-800 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                        <span class="text-slate-400 text-xs ml-2">harshit@dev-box: ~</span>
+                    </div>
+                    <span class="text-slate-500 text-xs">bash (v5.2)</span>
+                </div>
+
+                <!-- Terminal Body -->
+                <div id="terminal-body" class="p-5 space-y-2 min-h-[220px] max-h-[360px] overflow-y-auto text-slate-300">
+                    <p class="text-slate-400">Welcome to Harshit's interactive developer console.</p>
+                    <p class="text-slate-400">Type <span class="text-cyan-400 font-bold">help</span> to view available commands, or try <span class="text-emerald-400">skills</span>, <span class="text-amber-400">stats</span>, <span class="text-purple-400">projects</span>, or <span class="text-cyan-300">hire</span>.</p>
+                    <div id="terminal-output"></div>
+                </div>
+
+                <!-- Terminal Input Line -->
+                <div class="px-5 py-3.5 bg-dark-800/80 border-t border-slate-800 flex items-center gap-2">
+                    <span class="text-emerald-400 font-bold">guest@harshit.dev:~$</span>
+                    <input id="terminal-input" type="text" class="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs sm:text-sm placeholder-slate-600" placeholder="Type a command and press Enter..." autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Timeline -->
+        <section id="experience" class="space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience & Leadership</h2>
+                <p class="text-slate-400 text-sm mt-1">Practical industry engineering and production sprints.</p>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-4 pl-6 space-y-8">
+                <!-- Experience Item -->
+                <div class="relative group">
+                    <div class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 border-4 border-dark-900 group-hover:scale-125 transition-transform shadow-md shadow-cyan-500/50"></div>
+                    <div class="reveal glass-card rounded-2xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-lg font-bold text-white">Frontend Web Development Intern</h3>
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-400/10 px-2.5 py-1 rounded border border-cyan-400/20 w-fit">June 2025 — July 2025</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-300 mb-3">CodTech IT Solutions Pvt. Ltd. (Remote)</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400">
+                            <li>Independently engineered 3 web applications (Real-Time Chat App, Interactive Quiz, E-learning UI) in a 2-month agile sprint.</li>
+                            <li>Built responsive, cross-browser compatible mobile-first interfaces using HTML5, CSS3, and modern JavaScript ES6+.</li>
+                            <li>Integrated REST APIs for client-server state management and practiced collaborative Git version control.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & CTA Section -->
+        <section id="contact" class="reveal glass-card rounded-3xl p-8 sm:p-12 border border-cyan-500/20 text-center relative overflow-hidden">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 inline-block">
+                    LET'S BUILD SOMETHING GREAT
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                    Interested in working together?
+                </h2>
+
+                <p class="text-slate-300 text-base leading-relaxed">
+                    I am actively seeking Software Engineering Internships and Full-Time Opportunities. Whether you have an open role, an exciting project, or just want to discuss distributed systems and algorithms — my inbox is always open.
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                    <a href="mailto:mangalharsh54@gmail.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm tracking-wide shadow-xl shadow-cyan-500/30 hover:scale-105 transition-all">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>mangalharsh54@gmail.com</span>
+                    </a>
+                    <a href="https://linkedin.com/in/harshit-mangal" target="_blank" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition-all hover:scale-105">
+                        <i class="fa-brands fa-linkedin text-blue-400 text-base"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/HarshitMangal" target="_blank" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition-all hover:scale-105">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://leetcode.com/u/Harshit_mangal/" target="_blank" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition-all hover:scale-105">
+                        <i class="fa-solid fa-code text-amber-400"></i>
+                        <span>LeetCode</span>
+                    </a>
+                    <a href="https://www.interviewbit.com/profile/harshit-mangal/" target="_blank" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition-all hover:scale-105">
+                        <span class="text-blue-400 font-mono font-bold text-xs">IB</span>
+                        <span>InterviewBit</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Resume Viewer Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-[100] bg-dark-900/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="reveal glass-card bg-dark-800 border border-slate-700 rounded-2xl w-full max-w-4xl h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-dark-900/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-sm">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Harshit_Mangal_Resume.pdf</h3>
+                        <p class="text-xs text-slate-400">Software Engineer | Full Stack & Systems</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="Harshit_Mangal_Resume_Latest.pdf?v=20261029" download="Harshit_Mangal_Resume.pdf" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-dark-900 font-bold text-xs transition-all shadow-md">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                    <button onclick="toggleResumeModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Modal PDF Frame -->
+            <div class="flex-1 bg-dark-900 relative">
+                <iframe src="Harshit_Mangal_Resume_Latest.pdf?v=20261029" class="w-full h-full border-none" title="Harshit Mangal Resume"></iframe>
+            </div>
+        </div>
     </div>
-  </section>
-</main>
 
-<footer>
-  <span>© <span id="yr">2026</span> Harshit Mangal</span>
-  <a href="#top">Back to top ↑</a>
-</footer>
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© <span id="yr">2026</span> Harshit Mangal. Built for speed, systems, and craft.</p>
+            <p>Designed with Tailwind CSS & Vanilla JS. Hosted with ❤️ on GitHub Pages.</p>
+        </div>
+    </footer>
 
-<script>
-  (function () {
-    var root = document.documentElement, key = 'hm-theme';
-    try { var s = localStorage.getItem(key); if (s) root.setAttribute('data-theme', s); } catch (e) {}
-    document.getElementById('theme').addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      var next = cur === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(key, next); } catch (e) {}
-    });
-    var top = document.getElementById('top');
-    var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    document.getElementById('yr').textContent = new Date().getFullYear();
-  })();
-</script>
+    <!-- Interactive Terminal Script -->
+    <script>
+        // Terminal Logic
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalBody = document.getElementById('terminal-body');
+
+        const commands = {
+            help: `Available commands:
+  <span class="text-cyan-400">stats</span>      - View LeetCode rating & competitive rankings
+  <span class="text-cyan-400">skills</span>     - View core technical stack
+  <span class="text-cyan-400">projects</span>   - List featured production systems
+  <span class="text-cyan-400">about</span>      - Quick bio
+  <span class="text-cyan-400">hire</span>       - Contact & recruitment status
+  <span class="text-cyan-400">cat resume</span> - Resume summary
+  <span class="text-cyan-400">clear</span>      - Clear terminal screen`,
+
+            stats: `<span class="text-amber-400 font-bold">LeetCode:</span> Knight Badge (Rating: 1931, Peak 1950+, Top 3.8% Global, 1,444 Solved: 801 Med, 110 Hard)
+<span class="text-emerald-400 font-bold">GeeksforGeeks:</span> College Rank 1 @ MBM University
+<span class="text-purple-400 font-bold">Amazon ML Challenge:</span> All India Rank 165
+<span class="text-cyan-400 font-bold">AWS x WeMakeDevs Environmental Hacks:</span> 1st Place Winner
+<span class="text-rose-400 font-bold">Hackfluence 2026 (IGDTUW Delhi):</span> 7th Place`,
+
+            skills: `<span class="text-cyan-400">Languages:</span>      C++, Python, JavaScript (ES6+), Java, SQL
+<span class="text-blue-400">Full-Stack:</span>     React 18, Node.js, Express, Socket.io, Tailwind CSS
+<span class="text-purple-400">Systems & Caching:</span> Redis, Multi-threading, OS Pipes, Concurrency
+<span class="text-emerald-400">AI & RAG:</span>          FAISS Vector Search, LLaMA 3.2 (Ollama), LangChain, Gemini`,
+
+            projects: `<span class="text-cyan-400 font-bold">1. SmartRoute:</span> Multi-vehicle route optimization (C++14 + Redis + WebSockets) -> <a href="https://harshitmangal.github.io/smartroute/" target="_blank" class="underline text-emerald-400">Live Demo</a>
+<span class="text-blue-400 font-bold">2. ShopSphere:</span> Gemini AI B2C E-Commerce -> <a href="https://flipcart-clone-mu.vercel.app" target="_blank" class="underline text-cyan-400">Live Demo</a>
+<span class="text-emerald-400 font-bold">3. Wanderlust:</span> Geospatial Rental Booking SaaS -> <a href="https://major-project-wht3.onrender.com" target="_blank" class="underline text-amber-400">Live Demo</a>
+<span class="text-purple-400 font-bold">4. AI Document Assistant:</span> 100% Offline RAG (LLaMA 3.2 + FAISS)
+<span class="text-rose-400 font-bold">5. Kaarigar:</span> Voice-first AI admissions agent (Kipps.AI hackathon) -> <a href="https://kaarigar-production.up.railway.app" target="_blank" class="underline text-rose-400">Live</a>
+<span class="text-amber-400 font-bold">6. Shabdkosh:</span> Self-filling language dataset library -> <a href="https://shabdkosh.pages.dev" target="_blank" class="underline text-amber-400">Live</a>`,
+
+            about: `Harshit Mangal — IT undergraduate at MBM University (Class of 2027).
+Passionate about low-latency systems, graph algorithms, and Generative AI applications.`,
+
+            hire: `<span class="text-emerald-400 font-bold">Status:</span> Open to SDE Internships from Jan 2027 (6 months) and 2027 Full-Time Roles!
+<span class="text-cyan-400">Email:</span> mangalharsh54@gmail.com
+<span class="text-cyan-400">Phone:</span> +91-7413021531
+<span class="text-cyan-400">LinkedIn:</span> linkedin.com/in/harshit-mangal`,
+
+            'cat resume': `HARSHIT MANGAL | B.Tech IT, MBM University (CGPA 7.2)
+- LeetCode Knight (Rating 1931, Top 3.8% Globally, 1,440+ solved)
+- Amazon ML Challenge AIR 165 | 1st AWS x WeMakeDevs Environmental Hacks | 7th Hackfluence 2026
+- Frontend Web Dev Intern @ CodTech IT Solutions (2025)
+- Projects: SmartRoute, ShopSphere, Offline Document RAG, Kaarigar (voice AI agent), Shabdkosh`,
+
+            clear: 'CLEAR'
+        };
+
+        terminalInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.trim().toLowerCase();
+                if (!cmd) return;
+
+                if (cmd === 'clear') {
+                    terminalOutput.innerHTML = '';
+                    terminalInput.value = '';
+                    return;
+                }
+
+                // Add prompt echo
+                const echo = document.createElement('div');
+                echo.innerHTML = `<span class="text-emerald-400">guest@harshit.dev:~$</span> <span class="text-white">${cmd}</span>`;
+                terminalOutput.appendChild(echo);
+
+                // Add response
+                const resp = document.createElement('div');
+                resp.className = 'text-slate-300 pl-4 py-1 whitespace-pre-line';
+                if (commands[cmd]) {
+                    resp.innerHTML = commands[cmd];
+                } else {
+                    resp.innerHTML = `<span class="text-rose-400">command not found: ${cmd}</span>. Type <span class="text-cyan-400 font-bold">help</span> for a list of available commands.`;
+                }
+                terminalOutput.appendChild(resp);
+
+                terminalInput.value = '';
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+        });
+
+        // Resume Modal Toggle
+        function toggleResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('resume-modal');
+                if (!modal.classList.contains('hidden')) modal.classList.add('hidden');
+            }
+        });
+
+        // Copy Email Toast
+        function copyEmail() {
+            navigator.clipboard.writeText('mangalharsh54@gmail.com').then(() => {
+                const btn = document.getElementById('copy-email-text');
+                const orig = btn.innerText;
+                btn.innerText = 'Copied to Clipboard! ✓';
+                setTimeout(() => {
+                    btn.innerText = orig;
+                }, 2500);
+            });
+        }
+
+        // ===== v3 upgrades =====
+        (function () {
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.getElementById('yr').textContent = new Date().getFullYear();
+
+            // typing effect
+            const words = ['full-stack web apps.', 'offline AI with RAG.', 'voice AI agents.', 'C++ routing engines.', 'real-time apps with Socket.IO.'];
+            const el = document.getElementById('typed');
+            if (reduce) { el.textContent = words[0]; } else {
+                let w = 0, i = 0, del = false;
+                (function tick() {
+                    const word = words[w];
+                    el.textContent = word.slice(0, i);
+                    if (!del && i < word.length) { i++; setTimeout(tick, 70); }
+                    else if (!del) { del = true; setTimeout(tick, 1600); }
+                    else if (i > 0) { i--; setTimeout(tick, 35); }
+                    else { del = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+                })();
+            }
+
+            // reveal on scroll + counters
+            const animateCount = (n) => {
+                const to = +n.dataset.to; const t0 = performance.now(); const dur = 1400;
+                const step = (t) => { const p = Math.min(1, (t - t0) / dur); const v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+                    n.textContent = v.toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(step); };
+                requestAnimationFrame(step);
+            };
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((e) => {
+                    if (!e.isIntersecting) return;
+                    e.target.classList.add('in');
+                    if (!reduce) e.target.querySelectorAll('.count').forEach(animateCount);
+                    io.unobserve(e.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach((r, k) => { r.style.transitionDelay = (k % 5) * 70 + 'ms'; io.observe(r); });
+
+            // scroll progress
+            const bar = document.getElementById('progress');
+            const onScroll = () => { const h = document.documentElement; bar.style.transform = 'scaleX(' + (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + ')'; };
+            addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+            // cursor spotlight + card glow (mouse only)
+            if (!reduce && matchMedia('(pointer: fine)').matches) {
+                const sp = document.getElementById('spotlight');
+                addEventListener('pointermove', (e) => { sp.style.setProperty('--mx', e.clientX + 'px'); sp.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+                document.querySelectorAll('.glass-card').forEach((c) => c.addEventListener('pointermove', (e) => {
+                    const r = c.getBoundingClientRect(); c.style.setProperty('--cx', (e.clientX - r.left) + 'px'); c.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+                }));
+            }
+        })();
+
+        // ===== live shortest-path background (Dijkstra) =====
+        (function () {
+            const cv = document.getElementById('graph-canvas'); if (!cv) return;
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const ctx = cv.getContext('2d'); let W, H, nodes = [], edges = [], adj = [], path = [], t = 0, dpr = Math.min(2, devicePixelRatio || 1);
+            function build() {
+                const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const N = Math.max(18, Math.min(46, Math.round(W * H / 22000)));
+                nodes = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 }));
+                link(); route();
+            }
+            function link() {
+                edges = []; adj = nodes.map(() => []);
+                nodes.forEach((a, i) => {
+                    nodes.map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) })).filter(o => o.j !== i).sort((p, q) => p.d - q.d).slice(0, 3)
+                        .forEach(o => { if (!adj[i].some(e => e.j === o.j)) { adj[i].push({ j: o.j, d: o.d }); adj[o.j].push({ j: i, d: o.d }); edges.push([i, o.j]); } });
+                });
+            }
+            function route() {
+                let a = 0, b = 0, best = -1;
+                for (let k = 0; k < 6; k++) { const i = Math.floor(Math.random() * nodes.length), j = Math.floor(Math.random() * nodes.length);
+                    const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y); if (d > best) { best = d; a = i; b = j; } }
+                const dist = nodes.map(() => Infinity), prev = nodes.map(() => -1), done = nodes.map(() => false); dist[a] = 0;
+                for (let k = 0; k < nodes.length; k++) {
+                    let u = -1; for (let i = 0; i < nodes.length; i++) if (!done[i] && (u < 0 || dist[i] < dist[u])) u = i;
+                    if (u < 0 || dist[u] === Infinity) break; done[u] = true;
+                    adj[u].forEach(e => { if (dist[u] + e.d < dist[e.j]) { dist[e.j] = dist[u] + e.d; prev[e.j] = u; } });
+                }
+                path = []; for (let v = b; v >= 0; v = prev[v]) path.unshift(v);
+                if (path[0] !== a || path.length < 3) { path = []; }
+                t = 0;
+            }
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+                edges.forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke(); });
+                nodes.forEach(n => { ctx.fillStyle = 'rgba(148,163,184,0.35)'; ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, 6.3); ctx.fill(); });
+                if (path.length) {
+                    const segs = path.length - 1, prog = Math.min(segs, t), full = Math.floor(prog), frac = prog - full;
+                    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(56,189,248,0.85)'; ctx.shadowColor = '#38BDF8'; ctx.shadowBlur = 12; ctx.beginPath();
+                    ctx.moveTo(nodes[path[0]].x, nodes[path[0]].y);
+                    for (let k = 1; k <= full; k++) ctx.lineTo(nodes[path[k]].x, nodes[path[k]].y);
+                    let hx = nodes[path[full]].x, hy = nodes[path[full]].y;
+                    if (full < segs) { const p = nodes[path[full]], q = nodes[path[full + 1]]; hx = p.x + (q.x - p.x) * frac; hy = p.y + (q.y - p.y) * frac; ctx.lineTo(hx, hy); }
+                    ctx.stroke(); ctx.shadowBlur = 0;
+                    ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(nodes[path[0]].x, nodes[path[0]].y, 4, 0, 6.3); ctx.fill();
+                    ctx.fillStyle = '#F43F5E'; ctx.beginPath(); ctx.arc(nodes[path[segs]].x, nodes[path[segs]].y, 4, 0, 6.3); ctx.fill();
+                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx, hy, 3, 0, 6.3); ctx.fill();
+                }
+            }
+            let last = 0, visible = true, frames = 0;
+            function loop(now) {
+                if (visible) {
+                    const dt = Math.min(50, now - last); last = now;
+                    nodes.forEach(n => { n.x += n.vx * dt / 16; n.y += n.vy * dt / 16; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; });
+                    t += dt / 420; if (!path.length || t > path.length + 2) { link(); route(); }
+                    if (++frames % 90 === 0) { const keep = path.slice(); link(); path = keep; }
+                    draw();
+                }
+                requestAnimationFrame(loop);
+            }
+            new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(cv);
+            let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+            build();
+            if (reduce) { t = 99; draw(); } else requestAnimationFrame(loop);
+        })();
+    </script>
 </body>
 </html>
